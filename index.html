@@ -225,7 +225,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 .wkc b{font:700 16px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .wkc .tr{height:6px;border-radius:3px;background:var(--card);overflow:hidden}
 .wkc .tr i{display:block;height:100%;background:var(--leaf);border-radius:3px}
-.wkc.empty{background:transparent;border:1.5px dashed var(--line)}.wkc .we{font:600 13px/1.1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);opacity:.75;white-space:nowrap}.wkc .we small{font-size:.75em;margin-left:1px}.wkc .wn{font-size:10.5px;opacity:.8}
+.wkc.empty{background:transparent;border:1.5px dashed var(--line)}.wkc .we{font:600 13px/1.1 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);opacity:.75;white-space:nowrap}.hu{font-size:.8em;margin-left:1px}.wkc .we small{font-size:.75em;margin-left:1px}.wkc .wn{font-size:10.5px;opacity:.8}
 .wkc.hd{background:none;padding:0 0 2px;text-align:center;color:var(--mute)}
 .day .wx{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:2px;font-size:10px;font-weight:500;line-height:1;color:var(--mute);opacity:.55;pointer-events:none}
 .day .wx svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -661,14 +661,14 @@ function qGoal(k){
  if(!R)return {race:null,n:Math.round(wks*2),km:50,elev:2500,long:15,b2b:20,tof:3,trail:false};
  const r5=v=>Math.max(5,Math.round(v/5)*5),r100=v=>Math.max(100,Math.round(v/100)*100);
  const dd=(rDate(r)-pd(k+'-01'))/864e5,taper=dd>=0&&dd<dim(k)?.7:1;
- return {race:r,n:Math.round(wks*2),km:r5(Math.min(R*3.5,300)*wks/4.345*taper),elev:E?r100(E*2*wks/4.345*taper):0,long:r5(Math.min(R*.6,35)),b2b:r5(Math.min(Math.max(R*.7,15),60)),tof:Math.max(2,Math.min(8,Math.round(R*12/60*.5*2)/2)),trail:true,taper:taper<1};
+ return {race:r,n:Math.round(wks*2),km:r5(Math.min(R*3.5,300)*wks/4.345*taper),elev:E?r100(E*2*wks/4.345*taper):0,long:r5(Math.min(R*.6,35)),b2b:Math.max(10,Math.ceil(R*1.02)),tof:Math.max(2,Math.min(8,Math.round(R*12/60*.5*2)/2)),trail:true,taper:taper<1};
 }
 function quests(k,rs=S.runs){
  const G=qGoal(k),a=runsIn(k,rs),t=tot(a),tr=a.filter(r=>typeOf(r)==='trail'),wk=weeksOf(k),isNow=k===mkey(today()),td=new Date().getDate();
  const live=wk.filter(w=>!isNow||w.s<=td),hit=live.filter(w=>(G.trail?tr:a).some(r=>{const d=pd(r.date).getDate();return d>=w.s&&d<=w.e})).length;
  const lg=Math.max(0,...(G.trail?tr:a).map(r=>+r.km||0)),te=G.trail?tot(tr).elev:t.elev;
  const tof=Math.max(0,...a.map(r=>(+r.sec||0)/3600));const byD={};a.forEach(r=>{byD[r.date]=(byD[r.date]||0)+(+r.km||0)});const b2b=Math.max(0,...Object.keys(byD).map(d=>{const n=new Date(pd(d).getTime()+864e5);const k2=ds(n);return byD[k2]?byD[d]+byD[k2]:0}));
- const q=[{i:'clock',s:G.tof+'시간',t:`한 번에 ${G.tof}시간 이상 움직이기 (타임 온 피트)`,c:tof,g:G.tof,f:v=>hmc(v*3600)},{i:'b2b',s:'백투백',t:`이틀 연속 합계 ${G.b2b}km (울트라 대비 피로 속 달리기)`,c:b2b,g:G.b2b,f:v=>f1(v)+'km'},{i:'route',s:G.km+'km',t:`이달 거리 ${G.km}km`,c:t.km,g:G.km,f:v=>f1(v)+'km'}];
+ const q=[{i:'clock',s:G.tof+'시간',t:`한 번에 ${G.tof}시간 이상 움직이기 (타임 온 피트)`,c:tof,g:G.tof,f:v=>hmc(v*3600)},{i:'b2b',s:'백투백',t:`이틀 연속 합계 ${G.b2b}km (대회 거리의 102%, 첫날 6 : 둘째 날 4 추천)`,c:b2b,g:G.b2b,f:v=>f1(v)+'km'},{i:'route',s:G.km+'km',t:`이달 거리 ${G.km}km`,c:t.km,g:G.km,f:v=>f1(v)+'km'}];
  if(!G.trail||G.elev)q.push({i:'mtn',s:fi(G.elev)+'m',t:`이달 ${G.trail?'트레일 ':''}고도 ${fi(G.elev)}m`,c:te,g:G.elev,f:v=>fi(v)+'m'});
  q.push({i:'flag',s:G.long+'km+',t:`${G.trail?'트레일 ':''}${G.long}km 이상 장거리`,c:lg,g:G.long,f:v=>f1(v)+'km'});
  return q.map(x=>({...x,ok:x.c>=x.g}));
@@ -781,10 +781,10 @@ function renderCal(){
    const rs=(byDay[d]||[]).sort((a,b)=>(a.start||'').localeCompare(b.start||'')),run=rs.filter(isRun).filter(match),mo2=rs.find(r=>r.kind==='moment'),t=tot(run);
    wt.km+=t.km;wt.elev+=t.elev||0;wt.sec+=t.sec;wt.n+=t.n;
    const lv=(t.km>=18?'h3':t.km>=10?'h2':'')+(run.length&&run.every(r=>typeOf(r)==='road')?' rd':''),iso=k+'-'+String(d).padStart(2,'0');
-   h+=`<button class="day ${run.length||mo2?'has '+lv:''} ${iso===td?'td':''}" data-d="${iso}" ${rs.length?'':'tabindex="-1"'} aria-label="${mo}월 ${d}일${run.length?' '+esc(place(run[0].title))+' '+f1(t.km)+'km':''}"><span class="dn">${d}</span>${wxHtml(rs.find(r=>r.wx||(r.temp!=null&&r.temp!==''))||run[0])}${run.length?`<span class="pl">${S.filter==='all'?`<i class="dt ${typeOf(run[0])==='road'?'r':'t'}"></i>`:''}${esc(place(run[0].title))}${run.length>1?' +'+(run.length-1):''}</span><span class="km"><span class="kf">${f1(t.km)}</span><span class="ks">${+t.km.toFixed(1)}</span><small style="font-size:.7em">km</small></span>${t.sec?`<span class="tm">${hmc(t.sec)}</span>`:''}${run.some(r=>r.race)?'<span class="rc">대회</span>':''}`:''}${mo2?'<span class="mo">순간</span>':''}</button>`;
+   h+=`<button class="day ${run.length||mo2?'has '+lv:''} ${iso===td?'td':''}" data-d="${iso}" ${rs.length?'':'tabindex="-1"'} aria-label="${mo}월 ${d}일${run.length?' '+esc(place(run[0].title))+' '+f1(t.km)+'km':''}"><span class="dn">${d}</span>${wxHtml(rs.find(r=>r.wx||(r.temp!=null&&r.temp!==''))||run[0])}${run.length?`<span class="pl">${S.filter==='all'?`<i class="dt ${typeOf(run[0])==='road'?'r':'t'}"></i>`:''}${esc(place(run[0].title))}${run.length>1?' +'+(run.length-1):''}</span><span class="km"><span class="kf">${f1(t.km)}</span><span class="ks">${+t.km.toFixed(1)}</span><small style="font-size:.7em">km</small></span>${t.sec?`<span class="tm">${hmc(t.sec)}<small class="hu">h</small></span>`:''}${run.some(r=>r.race)?'<span class="rc">대회</span>':''}`:''}${mo2?'<span class="mo">순간</span>':''}</button>`;
   });
   S._wmax=Math.max(S._wmax||0,wt.km);
-  h+=wt.n?`<div class="wkc" data-wk="${wt.km}"><b>${f1(wt.km)}<small style="font-size:.65em">km</small></b><span class="tr"><i></i></span><span class="we">${fi(wt.elev)}<small>m</small></span><span class="mute wn"><span class="wc">${wt.n}회 · </span>${hmc(wt.sec)}</span></div>`:'<div class="wkc empty"></div>';
+  h+=wt.n?`<div class="wkc" data-wk="${wt.km}"><b>${f1(wt.km)}<small style="font-size:.65em">km</small></b><span class="tr"><i></i></span><span class="we">${fi(wt.elev)}<small>m</small></span><span class="mute wn"><span class="wc">${wt.n}회 · </span>${hmc(wt.sec)}<small class="hu">h</small></span></div>`:'<div class="wkc empty"></div>';
  }
  $('cal').innerHTML=h;
  const mx=Math.max(1,...[...$('cal').querySelectorAll('.wkc[data-wk]')].map(e=>+e.dataset.wk));
