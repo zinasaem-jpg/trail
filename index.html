@@ -874,7 +874,7 @@ document.addEventListener('click',async e=>{
 
 function pick(){const t=mkey(today());if(runsIn(t).length)return t;const a=allRuns();return a.length?mkey(a.at(-1).date):t}
 /* ---------- storage: Google Sheet (Apps Script web app) or this browser ---------- */
-const CONFIG={API:''}; /* ← Apps Script 웹 앱 주소(https://script.google.com/macros/s/…/exec)를 여기에 붙여 넣으세요 */
+const CONFIG={API:'https://script.google.com/macros/s/AKfycbyo1ABCu6bbC8GlpZHvGXEr4H4ONHXVF_agAwz9MBXY0-p6PF9KNPQ7wmDWmyWjxRVZ/exec'}; /* ← Apps Script 웹 앱 주소(https://script.google.com/macros/s/…/exec)를 여기에 붙여 넣으세요 */
 const SAMPLE=(()=>{try{return JSON.parse($('seedData').textContent)}catch(e){return {runs:[],places:[],races:[]}}})();
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* 쿠키 없이 요청: 구글 계정이 여러 개 로그인돼 있어도 동작 */
