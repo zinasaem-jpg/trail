@@ -58,7 +58,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 .add:active{transform:translateY(2px);box-shadow:0 1px 0 #155a3b}
 .logo svg{width:48px;height:48px;flex:none}
 .chipf{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:99px;background:var(--mint);font-size:14px;white-space:nowrap}
-.chipf b{font:700 18px "Pretendard Variable",Pretendard,sans-serif;color:var(--coral)}
+.chipf b{margin-left:2px;font:700 18px "Pretendard Variable",Pretendard,sans-serif;color:var(--coral)}
 .chipf svg{width:14px;height:17px}
 .mode{font-size:13px;background:var(--mint);border-radius:12px;padding:8px 12px;margin-top:10px}
 </style>
@@ -104,10 +104,10 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 .dots{display:inline-flex;gap:4px;margin-left:auto;align-self:center}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--mint2)}
 .dots i.on{background:var(--coral)}
-.stg{--p:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:10px;position:relative}
-.stg::before,.stg::after{content:"";position:absolute;left:7%;top:14px;height:2px;border-radius:1px}
-.stg::before{right:7%;background:var(--mint2)}
-.stg::after{width:calc(86% * var(--p));background:var(--coral)}
+.stg{--p:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;margin-top:10px;position:relative}
+ .stg::before,.stg::after{content:"";position:absolute;left:5.5%;top:14px;height:2px;border-radius:1px}
+.stg::before{right:5.5%;background:var(--mint2)}
+.stg::after{width:calc(89% * var(--p));background:var(--coral)}
 .stp{position:relative;z-index:1;text-align:center;font-size:10.5px;line-height:1.2;color:var(--mute);white-space:nowrap}
 .stp svg{width:30px;height:30px;display:block;margin:0 auto 2px;background:var(--card);border-radius:50%;border:1.5px solid var(--mint2)}
 .stp.off svg{filter:grayscale(1);opacity:.4}
@@ -237,7 +237,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 .wxb button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wxb button[aria-pressed=true]{border-color:var(--leaf);color:var(--leaf);background:var(--mint)}
 .wxf input{width:110px!important}
-@media(max-width:600px){.day .wx{top:auto;bottom:4px;left:4px;right:auto;font-size:8.5px;gap:1px;letter-spacing:-.04em}.day .wx svg{width:9px;height:9px}.day{min-height:58px;padding:4px}.day .tm,.day .rc{display:none}.day .pl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;word-break:break-all;font-size:8.5px;line-height:1.15;font-weight:600;letter-spacing:-.04em;margin:1px 0 1px}.day .pl .dt{display:none}.day.has{min-height:70px}.day .km{font-size:10.5px;letter-spacing:-.05em;white-space:nowrap}.day .kf{display:none}.day .ks{display:inline!important}.day{padding:4px 3px}.cal{gap:3px;grid-template-columns:repeat(7,minmax(0,1fr)) 48px!important}.day .km small{font-size:.78em!important;font-weight:600;letter-spacing:-.02em}.cal{grid-template-columns:repeat(7,minmax(0,1fr)) 52px}.wkc{padding:4px}.wkc b{font-size:12px;letter-spacing:-.04em;white-space:nowrap}.wkc .we{font-size:10.5px;letter-spacing:-.04em}.wkc .wn{font-size:9.5px;letter-spacing:-.03em}.wkc .wc{display:none}}
+@media(max-width:600px){.day .wx{top:auto;bottom:4px;left:4px;right:auto;font-size:8.5px;gap:1px;letter-spacing:-.04em}.day .wx svg{width:9px;height:9px}.day{min-height:58px;padding:4px}.day .tm,.day .rc{display:none}.day .pl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;word-break:break-all;font-size:8.5px;line-height:1.15;font-weight:600;letter-spacing:-.04em;margin:1px 0 1px}.day .pl .dt{display:none}.day .pl{overflow:hidden}.day.has .pl{color:light-dark(#1e7a4a,#9fe0bb)}.day.has.rd .pl{color:light-dark(#b4561a,#ffc79c)}.day.has.h3 .pl{color:#fff}.day.has{min-height:70px}.day .km{font-size:10.5px;letter-spacing:-.05em;white-space:nowrap}.day .kf{display:none}.day .ks{display:inline!important}.day{padding:4px 3px}.cal{gap:3px;grid-template-columns:repeat(7,minmax(0,1fr)) 48px!important}.day .km small{font-size:.78em!important;font-weight:600;letter-spacing:-.02em}.cal{grid-template-columns:repeat(7,minmax(0,1fr)) 52px}.wkc{padding:4px}.wkc b{font-size:12px;letter-spacing:-.04em;white-space:nowrap}.wkc .we{font-size:10.5px;letter-spacing:-.04em}.wkc .wn{font-size:9.5px;letter-spacing:-.03em}.wkc .wc{display:none}}
 .dt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}.dt.t{background:var(--leaf)}.dt.r{background:var(--road)}
 .split{margin-top:10px;font-size:13px;color:var(--mute)}
 .split .sb{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--mint);margin-bottom:5px}
@@ -529,7 +529,7 @@ body.pre .ring2 .rp{stroke-dasharray:0 264!important}
 .seg button{border-radius:99px}
 .seg button[aria-pressed=true]{background:var(--yel);color:#3a2a00;box-shadow:none}
 .day{background:var(--card);border:0;border-radius:12px}
-.day.has{background:var(--mint);border:0}.day.has.h2{background:var(--mint2)}.day.has.h3{background:var(--leaf)}
+.day.has{background:var(--mint);border:0}.day.has.h2{background:var(--mint2)}.day.has.h3{background:var(--leaf)}.day.has.rd{background:var(--road-bg)}.day.has.rd.h2{background:var(--road-bg2)}.day.has.rd.h3{background:var(--road);color:#fff}.day.has.rd.h3 .dn{color:#ffffffcc}
 .day.td{outline-color:var(--yel)}
 .wkc{background:var(--card)}.wkc.empty{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 12%,transparent)}
 .wkc .tr{background:var(--mint)}
@@ -597,13 +597,16 @@ const monday=d=>{const t=new Date(d);t.setDate(t.getDate()-((t.getDay()+6)%7));r
 function weeksOf(k){const n=dim(k),[y,mo]=k.split('-').map(Number),w=[];let c=null;for(let d=1;d<=n;d++){if(!c||new Date(y,mo-1,d).getDay()===1){c={s:d,e:d};w.push(c)}c.e=d}return w}
 
 /* ---------- runner growth ---------- */
-const LV=[[0,'산책러','운동화 끈을 묶어요','산책'],[1000,'동네 러너','헤어밴드를 질끈 묶어요','동네'],[2500,'둘레길 러너','러닝캡을 써요','둘레길'],[5000,'능선 러너','작은 배낭을 메요','능선'],[8000,'트레일 러너','대회 번호표를 달아요','트레일'],[12000,'종주러','선글라스를 얹어요','종주'],[18000,'울트라 러너','금빛 캡과 완주 메달','울트라']];
+const LV=[[0,'산책러','운동화 끈을 묶어요','산책',0],[1000,'동네 러너','헤어밴드를 질끈 묶어요','동네',0],[2500,'둘레길 러너','러닝캡을 써요','둘레길',0],[5000,'능선 러너','작은 배낭을 메요','능선',0],[8000,'트레일 러너','대회 번호표를 달아요','트레일',0],[12000,'종주러','선글라스를 얹어요','종주',30],[18000,'울트라 러너','금빛 캡과 완주 메달','50K',50],[30000,'100K 러너','밤을 밝힐 헤드랜턴','100K',100],[45000,'100마일 러너','전설의 버클','100M',160]];
 const xpOf=rs=>allRuns(rs).reduce((s,r)=>s+(+r.km||0)*10+(+r.elev||0)/10+20,0);
-function level(xp){let i=0;while(i+1<LV.length&&xp>=LV[i+1][0])i++;return i}
+const longest=rs=>Math.max(0,...allRuns(rs).map(r=>+r.km||0));
+function level(xp,rs){const lg=longest(rs);let i=0;while(i+1<LV.length&&xp>=LV[i+1][0]&&lg>=LV[i+1][4])i++;return i}
 function face(L){
  const sk='#ffe3d3',hr='#4b3b35',ink='#2f2520',tee=L>=2?'#4fbf86':'#8fd6b1',teed=L>=2?'#3fa872':'#79c49e',cap=L>=6?'#ffc23d':'#ff8f6b',capd=L>=6?'#e8a600':'#ee6c47',shoe='#ff7a59';
- let s=`<circle cx="32" cy="32" r="31" fill="${L>=6?'#fff3cf':'#eef8f2'}"/>`;
- s+=`<path d="M6.6 50Q32 53 60 44.6A31 31 0 0 1 6.6 50Z" fill="#d3ecdd"/>`;
+ let s=`<circle cx="32" cy="32" r="31" fill="${L>=8?'#ffe6cc':L===7?'#2f3d62':L>=6?'#fff3cf':'#eef8f2'}"/>`;
+ if(L===7)s+=`<circle cx="12" cy="18" r=".9" fill="#fff"/><circle cx="19" cy="9.5" r=".7" fill="#fff" opacity=".8"/><circle cx="8.5" cy="27" r=".6" fill="#fff" opacity=".7"/><path d="M15 21.5a4.6 4.6 0 1 0 4-6.8 3.6 3.6 0 1 1-4 6.8z" fill="#ffe9a8"/>`;
+ if(L>=8)s+=`<circle cx="49" cy="47" r="8.5" fill="#ffb877" opacity=".75"/>`;
+ s+=`<path d="M6.6 50Q32 53 60 44.6A31 31 0 0 1 6.6 50Z" fill="${L===7?'#4a6478':'#d3ecdd'}"/>`;
  s+=`<path d="M7 36h5M5 41h6" stroke="#2aa463" stroke-opacity=".28" stroke-width="1.8" stroke-linecap="round"/>`;
  s+=`<circle cx="15" cy="49" r="2.2" fill="#fff"/><circle cx="11.6" cy="46.4" r="1.5" fill="#fff" opacity=".8"/>`;
  s+=`<g transform="rotate(-4 32 40)">`;
@@ -627,7 +630,9 @@ function face(L){
  s+=`<path d="M32.6 33.8Q34.4 35.6 36.2 33.8" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
  if(L>=3)s+=`<path d="M49.4 27.4Q48 30 49.4 31.6Q50.8 30 49.4 27.4Z" fill="#7fd0ff"/>`;
  s+=`</g>`;
- if(L>=6)s+=`<path d="M54 7l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="#ffc23d"/><path d="M10 14l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#ffc23d"/>`;
+ if(L>=7)s+=`<path d="M47.4 13.2L61.6 7.6Q64 15 61.8 22.4L47.4 16.8Z" fill="#fff6b0" opacity=".6"/><rect x="43.2" y="12.4" width="5.2" height="4.6" rx="1.6" fill="#3d3d47"/><circle cx="46.6" cy="14.7" r="1.5" fill="#fff6b0"/>`;
+ if(L>=8)s+=`<rect x="28.2" y="49.2" width="9" height="4.4" rx="1.2" fill="#ffc23d" stroke="#d99a00" stroke-width=".8"/><rect x="30.6" y="50.4" width="4.2" height="2" rx=".5" fill="none" stroke="#d99a00" stroke-width=".7"/>`;
+ if(L===6)s+=`<path d="M54 7l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="#ffc23d"/>`;if(L===6||L>=8)s+=`<path d="M10 14l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#ffc23d"/>`;
  return s;
 }
 function bong(L){
@@ -653,16 +658,17 @@ function bong(L){
 /* ---------- quests, streak, readiness ---------- */
 function qGoal(k){
  const r=curRace(),R=parseFloat(r?.km)||0,E=parseFloat(r?.elev)||0,wks=dim(k)/7;
- if(!R)return {race:null,n:Math.round(wks*2),km:50,elev:2500,long:15,trail:false};
+ if(!R)return {race:null,n:Math.round(wks*2),km:50,elev:2500,long:15,b2b:20,tof:3,trail:false};
  const r5=v=>Math.max(5,Math.round(v/5)*5),r100=v=>Math.max(100,Math.round(v/100)*100);
  const dd=(rDate(r)-pd(k+'-01'))/864e5,taper=dd>=0&&dd<dim(k)?.7:1;
- return {race:r,n:Math.round(wks*2),km:r5(Math.min(R*3.5,300)*wks/4.345*taper),elev:E?r100(E*2*wks/4.345*taper):0,long:r5(Math.min(R*.6,35)),trail:true,taper:taper<1};
+ return {race:r,n:Math.round(wks*2),km:r5(Math.min(R*3.5,300)*wks/4.345*taper),elev:E?r100(E*2*wks/4.345*taper):0,long:r5(Math.min(R*.6,35)),b2b:r5(Math.min(Math.max(R*.7,15),60)),tof:Math.max(2,Math.min(8,Math.round(R*12/60*.5*2)/2)),trail:true,taper:taper<1};
 }
 function quests(k,rs=S.runs){
  const G=qGoal(k),a=runsIn(k,rs),t=tot(a),tr=a.filter(r=>typeOf(r)==='trail'),wk=weeksOf(k),isNow=k===mkey(today()),td=new Date().getDate();
  const live=wk.filter(w=>!isNow||w.s<=td),hit=live.filter(w=>(G.trail?tr:a).some(r=>{const d=pd(r.date).getDate();return d>=w.s&&d<=w.e})).length;
  const lg=Math.max(0,...(G.trail?tr:a).map(r=>+r.km||0)),te=G.trail?tot(tr).elev:t.elev;
- const q=[{i:'shoe',s:G.n+'번',t:`${G.n}번 달리기 (주 2번)`,c:t.n,g:G.n,f:v=>v+'회'},{i:'cal',s:'매주',t:G.trail?'매주 트레일 한 번 이상':'매주 한 번 이상',c:hit,g:Math.max(1,live.length),f:v=>v+'주'},{i:'route',s:G.km+'km',t:`이달 거리 ${G.km}km`,c:t.km,g:G.km,f:v=>f1(v)+'km'}];
+ const tof=Math.max(0,...a.map(r=>(+r.sec||0)/3600));const byD={};a.forEach(r=>{byD[r.date]=(byD[r.date]||0)+(+r.km||0)});const b2b=Math.max(0,...Object.keys(byD).map(d=>{const n=new Date(pd(d).getTime()+864e5);const k2=ds(n);return byD[k2]?byD[d]+byD[k2]:0}));
+ const q=[{i:'clock',s:G.tof+'시간',t:`한 번에 ${G.tof}시간 이상 움직이기 (타임 온 피트)`,c:tof,g:G.tof,f:v=>hmc(v*3600)},{i:'b2b',s:'백투백',t:`이틀 연속 합계 ${G.b2b}km (울트라 대비 피로 속 달리기)`,c:b2b,g:G.b2b,f:v=>f1(v)+'km'},{i:'route',s:G.km+'km',t:`이달 거리 ${G.km}km`,c:t.km,g:G.km,f:v=>f1(v)+'km'}];
  if(!G.trail||G.elev)q.push({i:'mtn',s:fi(G.elev)+'m',t:`이달 ${G.trail?'트레일 ':''}고도 ${fi(G.elev)}m`,c:te,g:G.elev,f:v=>fi(v)+'m'});
  q.push({i:'flag',s:G.long+'km+',t:`${G.trail?'트레일 ':''}${G.long}km 이상 장거리`,c:lg,g:G.long,f:v=>f1(v)+'km'});
  return q.map(x=>({...x,ok:x.c>=x.g}));
@@ -670,6 +676,8 @@ function quests(k,rs=S.runs){
 
 const ICON={
  shoe:'<path d="M3 16.5h17a1 1 0 0 0 1-1.2c-.4-1.8-2-2.6-4.2-3.1L13 11l-2-4H8l.5 3L6 11.5 3.5 11z"/><path d="M3 19h18"/>',
+ clock:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.8 1.8M9.5 3h5"/>',
+ b2b:'<path d="M4 17.5h6.5M13.5 17.5H20"/><path d="M5 14.5l2.2-6 2.6 3.2 1.7-2.2"/><path d="M14.5 14.5l2.2-6 2.6 3.2 1.2-1.6"/>',
  cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/>',
  route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
  mtn:'<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8z"/><path d="M7.3 11l1.7 1.3L10.7 11"/>',
@@ -699,10 +707,12 @@ async function wxEnsure(k){
 const wxHtml=r=>{const w=wxOf(r);if(!w)return '';const T=w.temp!=null&&w.temp!=='';return `<span class="wx" title="${w.wx?WX[w.wx]?.[0]||'':''}${T?' '+w.temp+'°':''}${w.auto?' · 서울 기준':''}">${w.wx&&WX[w.wx]?`<svg viewBox="0 0 24 24">${WX[w.wx][1]}</svg>`:''}${T?`<span>${esc(Math.round(+w.temp))}°</span>`:''}</span>`};
 const starN=(k,rs)=>quests(k,rs).filter(q=>q.ok).length;
 const starStr=n=>`<span class="qd" title="퀘스트 ${n}/5">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+function wkGoal(){const r=curRace(),R=parseFloat(r?.km)||0,E=parseFloat(r?.elev)||0;return R?{km:Math.max(5,Math.round(Math.min(R*3.5,300)/4.345)),elev:E?Math.max(50,Math.round(E*2/4.345/50)*50):0}:{km:12,elev:0}}
 function streak(){
- const wks=new Set(allRuns().map(r=>monday(pd(r.date)))),cw=pd(monday(new Date()));
- let w=new Date(cw),c=0;if(!wks.has(ds(w)))w.setDate(w.getDate()-7);while(wks.has(ds(w))){c++;w.setDate(w.getDate()-7)}
- let best=0;[...wks].forEach(k=>{let n=0,x=pd(k);while(wks.has(ds(x))){n++;x.setDate(x.getDate()-7)}best=Math.max(best,n)});return {c,best,now:wks.has(ds(cw))};
+ const G=wkGoal(),by={};allRuns().forEach(r=>{const k=monday(pd(r.date));const o=by[k]??={km:0,elev:0};o.km+=+r.km||0;if(typeOf(r)==='trail')o.elev+=+r.elev||0});
+ const ok=k=>by[k]&&by[k].km>=G.km&&(!G.elev||by[k].elev>=G.elev),cw=ds(pd(monday(new Date())));
+ let w=pd(cw),c=0;if(!ok(cw))w.setDate(w.getDate()-7);while(ok(ds(w))){c++;w.setDate(w.getDate()-7)}
+ const t=by[cw]||{km:0,elev:0};return {c,G,t,now:ok(cw)};
 }
 const cutMin=v=>{v=String(v||'').trim();if(!v)return 0;if(v.includes(':')){const [h,m]=v.split(':');return (+h||0)*60+(+m||0)}return Math.round((parseFloat(v)||0)*60)};
 const cutLabel=m=>m?`${Math.floor(m/60)}시간${m%60?' '+(m%60)+'분':''}`:'';
@@ -714,7 +724,7 @@ function readiness(r,rs=S.runs){
  const R=parseFloat(r.km)||0,E=parseFloat(r.elev)||0,t=pd(today()),a=allRuns(rs);
  const in90=a.filter(x=>(t-pd(x.date))/864e5<=90&&typeOf(x)==='trail'),in28=a.filter(x=>{const d=(t-pd(x.date))/864e5;return d>=0&&d<28}),tr28=in28.filter(x=>typeOf(x)==='trail');
  const G4={n:8,km:Math.max(5,Math.round(Math.min(R*3.5,300)*4/4.345/5)*5),elev:E?Math.max(100,Math.round(E*2*4/4.345/100)*100):0};
- const sub=[{k:'n',c:in28.length,g:G4.n},{k:'km',c:tot(in28).km,g:G4.km}].concat(G4.elev?[{k:'elev',c:tot(tr28).elev,g:G4.elev}]:[]).map(x=>({...x,p:Math.min(1,x.c/x.g)}));
+ const sub=[{k:'km',c:tot(in28).km,g:G4.km}].concat(G4.elev?[{k:'elev',c:tot(tr28).elev,g:G4.elev}]:[]).map(x=>({...x,p:Math.min(1,x.c/x.g)}));
  const vp=Math.round(sub.reduce((s,x)=>s+x.p,0)/sub.length*100),vlo=[...sub].sort((x,y)=>x.p-y.p)[0];
  const c=[{k:'km',t:'트레일 장거리',c:Math.max(0,...in90.map(x=>+x.km||0)),g:Math.round(R*100)/100,f:v=>f1(v)+'km'},{k:'elev',t:'오르막',c:Math.max(0,...in90.map(x=>+x.elev||0)),g:Math.round(E),f:v=>fi(v)+'m'},{k:'vol',t:'훈련량',c:vp,g:100,f:v=>v+'%',lo:vlo}].map(x=>({...x,p:x.g?Math.min(1,x.c/x.g):0}));
  return {c,p:c.reduce((s,x)=>s+x.p,0)/3};
@@ -733,8 +743,8 @@ function renderMe(){
  const av=face(L);$('logoAv').innerHTML=av;$('tipAv').innerHTML=av;S.L=L;
  $('lvN').textContent='Lv.'+(L+1);$('lvT').textContent=LV[L][1];
  $('xpBar').style.width=(nx?(xp-LV[L][0])/(nx[0]-LV[L][0])*100:100)+'%';
- $('xpT').textContent=nx?`${fi(xp)} XP · ${fi(nx[0]-xp)} XP 더 모으면 Lv.${L+2} ${nx[1]} (${nx[2]})`:`${fi(xp)} XP · 최고 단계`;
- $('gear').style.setProperty('--p',L/6);$('gear').innerHTML=LV.map((l,i)=>`<div class="stp ${i<L?'':i===L?'cur':'off'}" title="Lv.${i+1} ${l[1]}: ${l[2]}"><svg viewBox="0 0 64 64">${face(i)}</svg>${l[3]}</div>`).join('');
+ const lg=longest();$('xpT').textContent=!nx?`${fi(xp)} XP · 최고 단계, 100마일 러너!`:xp>=nx[0]?`${fi(xp)} XP · 한 번에 ${nx[4]}km를 완주하면 Lv.${L+2} ${nx[1]} (${nx[2]})`:`${fi(xp)} XP · ${fi(nx[0]-xp)} XP 더 모으면${nx[4]>lg?` + ${nx[4]}km 완주하면`:''} Lv.${L+2} ${nx[1]} (${nx[2]})`;
+ $('gear').style.setProperty('--p',L/(LV.length-1));$('gear').innerHTML=LV.map((l,i)=>`<div class="stp ${i<L?'':i===L?'cur':'off'}" title="Lv.${i+1} ${l[1]}: ${l[2]}${l[4]?' · '+l[4]+'km 완주 필요':''}"><svg viewBox="0 0 64 64">${face(i)}</svg>${l[3]}</div>`).join('');
  const r=curRace();
  $('raceSel').innerHTML=sortedRaces().map(x=>`<option value="${esc(x.id)}" ${r&&x.id===r.id?'selected':''}>${esc(x.title)}</option>`).join('');
  if(!r){$('rpct').textContent='—';$('crit').innerHTML='';$('tip').textContent='대회를 추가해 보세요.';S.rp=0;drawTrail(0);return}
@@ -754,7 +764,7 @@ function renderMonth(){
  const dl=(x,y,f)=>{const d=Math.round((x-y)*100)/100;return d?`<i><em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}</em> ${f(Math.abs(d))} 지난달 대비</i>`:`<i><em class="eq">–</em> 지난달과 같아요</i>`};
  $('big4').innerHTML=[['거리',f1(t.km),'km',dl(t.km,p.km,v=>f1(v)+'km')],['고도',fi(t.elev),'m',dl(t.elev,p.elev,v=>fi(v)+'m')],['시간',(t.sec/3600).toFixed(1),'h',dl(t.sec,p.sec,hm)],['횟수',t.n,'회',dl(t.n,p.n,v=>v+'회')]].map(([l,v,u,d])=>`<div><span>${l}</span><b>${v}<small>${u}</small></b>${d}</div>`).join('');
  const sn=starN(k),G=qGoal(k),qn=quests(k).length;$('mstars').innerHTML=`<b>${sn}</b> / ${qn} 달성`;$('qbase').textContent=G.race?`${G.race.title} ${f1(+G.race.km)}km${+G.race.elev?' · '+fi(+G.race.elev)+'m':''} 기준${G.taper?' · 대회 달이라 70%로 줄였어요':''}`:'목표 대회를 정하면 대회에 맞춰 바뀌어요';
- const s=streak();$('fire').innerHTML=`<svg viewBox="0 0 16 18"><path d="M8 1C9 5 13 6 13 11A5 5 0 0 1 3 11C3 8 5 7 5 4C6 6 7 6 8 1Z" fill="${s.c?'#ff7a45':'#b9cbc1'}"/></svg>`+(s.c?`매주 달리기 <b>${s.c}주</b> 연속`:'이번 주 첫 달리기를 기다려요')+`<span class="mute"> · 최장 ${s.best}주 연속</span>`;
+ const s=streak();$('fire').innerHTML=`<svg viewBox="0 0 16 18"><path d="M8 1C9 5 13 6 13 11A5 5 0 0 1 3 11C3 8 5 7 5 4C6 6 7 6 8 1Z" fill="${s.now?'#ff7a45':'#b9cbc1'}"/></svg>`+`<span>이번 주 <b>${f1(s.t.km)}</b><span class="mute">/${s.G.km}km</span>`+(s.G.elev?` · <b>${fi(s.t.elev)}</b><span class="mute">/${fi(s.G.elev)}m</span>`:'')+(s.c?`<span class="mute"> · 목표 ${s.c}주 연속</span>`:'')+'</span>';
  $('quests').innerHTML=quests(k).map(q=>{const p=Math.min(1,q.c/q.g),C=2*Math.PI*23;return `<div class="q ${q.ok?'ok':''}" title="${q.t}: ${esc(q.f(q.c))} / ${esc(q.f(q.g))}"><div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="${q.ok?'var(--leaf)':'none'}" stroke="var(--mint)" stroke-width="4"/>${q.ok?'':`<circle cx="27" cy="27" r="23" fill="none" stroke="var(--leaf)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 27 27)"/>`}</svg><span class="ic"><svg viewBox="0 0 24 24">${q.ok?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':ICON[q.i]}</svg></span></div><b>${q.s}</b>${esc(q.f(q.c))}</div>`}).join('');
  $('next').disabled=k>=mkey(today());$('next').style.opacity=$('next').disabled?.4:1;
 }
@@ -994,7 +1004,7 @@ $('frm').onsubmit=async e=>{e.preventDefault();
  const next=[...S.runs.filter(x=>x.id!==r.id),r],k=mkey(r.date),x0=xpOf(),L0=level(x0),s0=starN(k);
  const fb=$('fSave');btnState(fb,'ing','저장 중');
  try{await save('runs',r);btnState(fb,'ok','✓ 저장 완료');await new Promise(z=>setTimeout(z,520));$('dlg').close();btnState(fb,null,'저장');S.month=k;S.sel=r.date;
-  const x1=xpOf(next),L1=level(x1),s1=starN(k,next);
+  const x1=xpOf(next),L1=level(x1,next),s1=starN(k,next);
   if(L1>L0)toast('레벨 업! '+LV[L1][1],'꼬마 러너가 '+LV[L1][2].replace(/요$/,'요!'),L1);
   else if(s1>s0)toast('퀘스트 달성!',`${+k.slice(5)}월 퀘스트 ${s1} / 5`,L1);
   else if(r.kind==='run')toast('+'+fi(x1-x0)+' XP',`${place(r.title)} 발자국 저장 · 다음 레벨까지 ${LV[L1+1]?fi(LV[L1+1][0]-x1):0} XP`,L1);
