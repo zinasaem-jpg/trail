@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="트레일로그">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+[hidden]{display:none!important}
 /* VOICE everyday and playful: a tidy training dashboard with a little mountain buddy you raise
    IDEA a trail stamp-rally map pinned over a wall calendar of trail days
    PICTURE the mountain buddy walking the trail to the race flag, growing snow, peaks and sparkle each level; calendar with place, km, time
@@ -62,7 +63,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 .mode{font-size:13px;background:var(--mint);border-radius:12px;padding:8px 12px;margin-top:10px}
 </style>
 <header class="wrap hd">
- <div class="bar"><h1 class="logo"><svg id="logoAv" viewBox="0 0 64 64" aria-hidden="true"></svg>트레일러닝 로그</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chipf" id="fire"></span><button class="chipf who" id="whoBtn" type="button"></button><button class="add" id="addBtn">+ 기록</button></div></div>
+ <div class="bar"><h1 class="logo"><svg id="logoAv" viewBox="0 0 64 64" aria-hidden="true"></svg>트레일러닝 로그</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chipf" id="fire"></span><button class="add" id="addBtn">+ 기록</button></div></div>
  <div class="mode" id="mode" hidden></div>
 </header>
 
@@ -402,15 +403,6 @@ dialog::backdrop{background:#0f171499}
   <div class="act"><button type="button" class="btn del" id="fDel" hidden>삭제</button><button type="button" class="btn" id="fCancel">취소</button><button type="submit" class="btn p" id="fSave">저장</button></div>
  </form>
 </dialog>
-<dialog id="who">
- <form class="f" id="whoF">
-  <div class="w6" style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 64 64" width="60" height="60" id="whoAv" aria-hidden="true"></svg><div><h2 style="margin:0">누구의 기록인가요?</h2><div class="mute" style="font-size:14px">가입이나 로그인 없이, 내 이름을 고르면 바로 시작해요.</div></div></div>
-  <div class="w6 ppl" id="ppl"></div>
-  <div class="w6 addp"><input id="wNick" maxlength="20" placeholder="처음이면 이름을 적어 주세요" aria-label="새 이름"><button type="submit" class="btn p" id="wGo">추가하고 시작</button></div>
-  <div class="w6 mute" style="font-size:13px" id="wMsg"></div>
-  <div class="act"><button type="button" class="btn" id="wDemo">예시 먼저 둘러보기</button></div>
- </form>
-</dialog>
 <dialog id="dlg2">
  <form class="f" id="f2">
   <h2 id="f2T">대회 추가</h2>
@@ -672,7 +664,7 @@ function drawRidge(){
  if(!vIn(k).length)g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">첫 기록을 남기면 선이 올라가요</text>`;
  rsv.innerHTML=g;
 }
-const ro1=new ResizeObserver(drawRidge);ro1.observe(rsv);
+let rq1=0;const ro1=new ResizeObserver(()=>{cancelAnimationFrame(rq1);rq1=requestAnimationFrame(drawRidge)});ro1.observe(rsv);
 const tsv=$('tsvg');
 function drawTrail(p){if(draw3D(p))return;if(S.peaks===1)return drawTrail1(p);
  const W=tsv.clientWidth,H=tsv.clientHeight;if(!W)return;
@@ -777,7 +769,7 @@ function render3(){
  const W=T3.box.clientWidth,H=T3.box.clientHeight,els=$('tl3').children,v=new THREE.Vector3();
  T3.pins.forEach((q,i)=>{v.copy(q.w);if(q.c!=='pin1')v.y+=.05;v.project(cam);const e=els[i];if(e){e.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*H}px)`}});
 }
-const ro2=new ResizeObserver(()=>drawTrail(S.rp||0));ro2.observe(tsv);
+let rq2=0,lw2=0,lh2=0;const ro2=new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.round(r.width)===lw2&&Math.round(r.height)===lh2)return;lw2=Math.round(r.width);lh2=Math.round(r.height);cancelAnimationFrame(rq2);rq2=requestAnimationFrame(()=>drawTrail(S.rp||0))});ro2.observe($('trailBox'));
 function renderYear(){
  const f=allRuns()[0],ks=[];let k=f?mkey(f.date):mkey(today());while(k<=mkey(today())){ks.push(k);k=addM(k,1)}
  const m=S.metric,T=ks.map(k=>({tr:tot(runsIn(k).filter(r=>typeOf(r)==='trail'&&match(r)))[m],rd:tot(runsIn(k).filter(r=>typeOf(r)==='road'&&match(r)))[m]})),V=T.map(t=>t.tr+t.rd),mx=Math.max(...V,1),mi=V.indexOf(Math.max(...V));
@@ -902,28 +894,8 @@ async function loadAll(){
  $('mode').hidden=!!CONFIG.API;$('mode').textContent=CONFIG.API?'':'구글 시트가 아직 연결되지 않아서, 기록이 이 브라우저에만 저장돼요.';
  renderWho();render();
 }
-function renderWho(){$('whoBtn').textContent=S.me?S.me+' 님':'시작하기';$('whoBtn').title=S.me?'다른 사람으로 바꾸기':''}
-async function openWho(){
- $('whoAv').innerHTML=face(2);$('wMsg').textContent='';$('wNick').value='';
- $('ppl').innerHTML='<span class="mute" style="font-size:13px">불러오는 중…</span>';$('who').open||$('who').showModal();
- try{const all=S.all=await fetchAll(),pp=all.people||[];
-  $('ppl').innerHTML=pp.length?pp.map(p=>{const L=level(xpOf((all.runs||[]).filter(x=>x.who===p.name)));return `<button type="button" data-p="${esc(p.name)}" aria-current="${p.name===S.me}"><svg viewBox="0 0 64 64">${face(L)}</svg>${esc(p.name)}<small>Lv.${L+1} ${LV[L][1]}</small></button>`}).join(''):'<span class="mute" style="font-size:13px">아직 아무도 없어요. 첫 번째 러너가 되어 주세요!</span>';
- }catch(e){$('ppl').innerHTML='';$('wMsg').textContent='명단을 불러오지 못했어요. '+e.message}
-}
-$('ppl').onclick=async e=>{const b=e.target.closest('[data-p]');if(!b)return;S.me=b.dataset.p;LS.set('tl-me',S.me);$('who').close();await loadAll()};
-$('whoBtn').onclick=openWho;
-$('wDemo').onclick=()=>{$('who').close();if(!S.me)demo()};
-$('whoF').onsubmit=async e=>{e.preventDefault();const name=$('wNick').value.trim().replace(/\s+/g,' ');
- if(!name){$('wMsg').textContent='이름을 적어 주세요.';return}
- if((S.all?.people||[]).some(p=>p.name===name)){$('wMsg').textContent='이미 있는 이름이에요. 위에서 골라 주세요.';return}
- $('wGo').disabled=true;$('wGo').textContent='만드는 중…';
- try{S.me=name;await store('addPerson',{name});LS.set('tl-me',name);$('who').close();await loadAll();toast(name+' 님, 반가워요!','첫 기록을 남기면 꼬마 러너가 자라기 시작해요',0)}
- catch(err){$('wMsg').textContent='만들지 못했어요. '+err.message}
- $('wGo').disabled=false;$('wGo').textContent='추가하고 시작';
-};
-function demo(){S.runs=SAMPLE.runs;S.places=SAMPLE.places;S.races=SAMPLE.races;S.can=false;S.month=pick();$('mode').hidden=false;$('mode').innerHTML='예시 기록을 보고 있어요. <b style="cursor:pointer;text-decoration:underline" id="modeGo">내 기록 시작하기</b>';renderWho();render()}
-document.addEventListener('click',e=>{if(e.target.id==='modeGo')openWho()});
-S.me=CONFIG.ME;$('whoBtn').hidden=true;
+function renderWho(){}
+S.me=CONFIG.ME;
 loadAll().catch(err=>{S.can=false;S.month=mkey(today());render();$('mode').hidden=false;$('mode').textContent='기록을 불러오지 못했어요. 잠시 후 새로고침해 주세요. ('+err.message+')'});
 }
 </script>
