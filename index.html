@@ -44,7 +44,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 ::-webkit-scrollbar-button{display:none}::-webkit-scrollbar-corner{background:transparent}
 .noscroll{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .noscroll::-webkit-scrollbar{display:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body class="pre">
@@ -459,10 +459,10 @@ body.pre .ring2 .rp{stroke-dasharray:0 264!important}
 .btn.ing{pointer-events:none;opacity:.85}
 .btn.ing::before{content:"";display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border-radius:50%;border:2px solid #ffffff66;border-top-color:#fff;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.btn.ok{background:linear-gradient(180deg,#3cc07c,#22985a)!important;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.btn.ok{background:var(--leaf)!important;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 .btn.err{animation:shake .4s ease}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.brun,.bav,.btr,.bdots i,.btrk i{animation:none}}
+
 .rdy{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
 .ring2{position:relative;width:96px;height:96px}
 .ring2 svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -535,28 +535,22 @@ body.pre .ring2 .rp{stroke-dasharray:0 264!important}
 .mode{background:var(--soft)}
 </style>
 <style>
-/* tactile buttons: soft gradient, inner highlight, lift on hover, press on tap */
-.add,.mini,.ib,.btn,.stamp,.seg button[aria-pressed=true],.dd,.lvb,.rtag{transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
-.add{background:linear-gradient(180deg,#ffd75e,#ffbe2e)!important;box-shadow:inset 0 1px 0 #fff9,0 2px 6px #f0a50040,0 1px 0 #e8a10055!important}
-.add:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff9,0 6px 14px #f0a50045!important}
-.add:active,.mini:active,.ib:active,.btn:active,.stamp:active,.seg button:active{transform:scale(.95)!important}
-.mini,.ib{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--ink)))!important;box-shadow:inset 0 1px 0 #fff8,0 1px 3px #0000001f!important}
-.mini:hover,.ib:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff8,0 4px 10px #00000021!important}
-.btn.p{background:linear-gradient(180deg,#34b571,#21985a)!important;border-color:transparent!important;box-shadow:inset 0 1px 0 #ffffff55,0 2px 6px #1f8a5240}
-.btn.p:hover{filter:brightness(1.05)}
-.seg button[aria-pressed=true]{background:linear-gradient(180deg,#ffd75e,#ffc23a)!important;box-shadow:inset 0 1px 0 #fff9,0 1px 3px #e8a10040!important}
-.dd,.lvb{background:linear-gradient(180deg,#ffd75e,#ffc23a)!important;box-shadow:inset 0 1px 0 #fff9}
-.stamp{box-shadow:inset 0 1px 0 #fff8,0 1px 2px #0000001a}
-.stamp.on{background:linear-gradient(180deg,#3cc07c,#22985a)!important;box-shadow:inset 0 1px 0 #ffffff55,0 2px 6px #1f8a5240}
-.stamp:hover{transform:translateY(-1px)}
+/* flat, refined controls: solid fills, hairlines, gentle press */
+.add,.mini,.ib,.btn,.stamp,.seg button{transition:transform .12s ease,background-color .15s ease}
+.add{background:#ffc93c!important;color:#2a2000!important;box-shadow:none!important}
+.add:hover{background:#ffbf1f!important}
+.add:active,.mini:active,.ib:active,.btn:active,.stamp:active,.seg button:active{transform:scale(.96)!important}
+.mini,.ib{background:var(--card)!important;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;box-shadow:none!important}
+.mini:hover,.ib:hover{background:var(--mint)!important}
+.btn.p{background:var(--leaf)!important;border-color:var(--leaf)!important;box-shadow:none}
+.seg button[aria-pressed=true]{background:#ffc93c!important;color:#2a2000!important;box-shadow:none!important}
+.dd,.lvb{background:#ffc93c!important;box-shadow:none}
+.stamp{box-shadow:none}
+.stamp.on{background:var(--leaf)!important;border-color:var(--leaf)!important;box-shadow:none}
 .stamp.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{40%{transform:scale(1.18)}}
-.rtag[data-s=완주]{background:linear-gradient(180deg,#3cc07c,#22985a)!important}
-.rtag[data-s=신청]{background:linear-gradient(180deg,#fff0bf,#ffe08a)!important}
-.card>h2,.card>.bar>h2,.card .bar>h2,.mon>h2,.det>h2{display:flex;align-items:center;gap:8px}
-.card>h2::before,.card .bar>h2::before,.det>h2::before{content:"";width:10px;height:10px;border-radius:4px;background:linear-gradient(135deg,#ffd75e,#2aa463);flex:none}
-.mlab::before{display:none!important}
-@media (prefers-reduced-motion:reduce){.add:hover,.mini:hover,.ib:hover,.stamp:hover{transform:none}}
+@keyframes pop{40%{transform:scale(1.15)}}
+.rtag[data-s=완주]{background:var(--leaf)!important}
+.rtag[data-s=신청]{background:#fff1c2!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="application/json" id="seedData">{"runs": [], "places": [], "races": [{"id": "c01", "n": 1, "title": "장수 트레일 레이스", "km": "38.7", "elev": 2435, "month": 4, "year": 2027, "status": "후보"}, {"id": "c02", "n": 2, "title": "코리아50K 동두천(DDC50)", "km": "54", "elev": 3300, "month": 4, "year": 2027, "status": "후보"}, {"id": "c03", "n": 3, "title": "지리산 화대종주 UTMB", "km": "34 / 40", "elev": "2000 / 2900", "month": 5, "year": 2027, "status": "후보"}, {"id": "c04", "n": 4, "title": "코리아50K 춘천(CC50)", "km": "51", "elev": 3070, "month": 6, "year": 2027, "status": "후보"}, {"id": "c05", "n": 5, "title": "울릉도 국제 트레일(UiiT)", "km": "40", "elev": 3179, "month": 7, "year": 2027, "status": "후보"}, {"id": "c06", "n": 6, "title": "장수 나이트 트레일", "km": "38.7", "elev": 2435, "month": 8, "year": 2027, "status": "후보"}, {"id": "c07", "n": 7, "title": "성남 트레일레이스(SNTR)", "km": "40", "elev": 3314, "month": 9, "year": 2027, "status": "후보"}, {"id": "c08", "n": 8, "title": "서울 100K", "km": "50", "elev": 3019, "month": 9, "year": 2027, "status": "후보"}, {"id": "c09", "n": 9, "title": "트랜스 제주(BY UTMB)", "km": "60", "elev": 1400, "month": 10, "year": 2027, "status": "후보"}, {"id": "c10", "n": 10, "title": "울주 트레일 나인피크(UTNP)", "km": "44.7", "elev": 3180, "month": 10, "year": 2027, "status": "후보"}]}</script>
@@ -862,7 +856,7 @@ function draw3D(p){
  setProg3(p);
  render3();return true;
 }
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=false;
 function setProg3(p){
  if(T3.done){T3.sc.remove(T3.done);T3.done.geometry.dispose()}
  const n=Math.max(2,Math.round(p*(T3.PTS.length-1)));T3.done=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T3.PTS.slice(0,n+1)),Math.max(8,n),.06,10,false),new THREE.MeshBasicMaterial({color:0x2aa463}));T3.sc.add(T3.done);
