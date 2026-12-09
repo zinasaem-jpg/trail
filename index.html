@@ -165,7 +165,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
    <div class="goal">
     <div class="bar" style="gap:6px"><span class="gq">다음 대회 퀘스트</span><span class="dd" id="dday"></span></div>
     <select id="raceSel" aria-label="목표 대회"></select><div class="rdate" id="rdate"></div>
-    <div class="pct"><svg class="pdeco" viewBox="0 0 120 60" aria-hidden="true"><path d="M0 60 L28 26 Q32 21 36 26 L52 44 L70 18 Q74 13 78 18 L120 60Z" fill="#fff" fill-opacity=".55"/><path d="M70 18 Q74 13 78 18 L75 21 L74 19 L72 21Z" fill="#fff"/><path d="M98 10v16" stroke="#e0a100" stroke-width="2" stroke-linecap="round"/><path d="M98 10l10 3-10 3z" fill="#ff8f6b"/><circle cx="14" cy="14" r="2" fill="#fff"/><circle cx="50" cy="9" r="1.5" fill="#fff"/><circle cx="112" cy="36" r="1.6" fill="#fff"/></svg><b id="rpct">0%</b><span>완주 준비도</span></div>
+    <div class="pct"><b id="rpct">0%</b><span>완주 준비도</span></div>
     <div class="crit" id="crit"></div>
     <div class="tip"><svg id="tipAv" viewBox="0 0 64 64" aria-hidden="true"></svg><span id="tip"></span></div>
    </div>
@@ -426,9 +426,8 @@ dialog::backdrop{background:#0f171499}
 .goal{border:1.5px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;border-radius:18px;padding:14px 14px 12px!important;margin-top:14px;background:var(--card)}
 .gq{font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}.gq::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--leaf)}
 .rdate{font-size:13px;color:var(--mute);margin-top:2px}
-.pct{position:relative;overflow:hidden;margin-top:10px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#fff3c4 0%,#ffe08a 55%,#ffd36b 100%)}
-.pct b,.pct span{position:relative;z-index:1}.pct b{color:#3a2a00!important}.pct span{color:#6b5200;font-weight:600}
-.pdeco{position:absolute;right:0;bottom:0;width:150px;height:75px;z-index:0}
+.pct{display:inline-flex!important;align-items:baseline;gap:8px;margin-top:10px;padding:6px 14px 7px;border-radius:12px;background:color-mix(in srgb,var(--yel) 22%,var(--card))}
+.pct b{font-size:clamp(30px,3.6vw,38px)!important;color:var(--ink)!important;letter-spacing:-.02em}.pct span{font-size:13px;color:var(--mute);font-weight:600}
 .pcnt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--forest);background:var(--mint);border-radius:99px;padding:3px 9px;white-space:nowrap}
 .pp1{border:0;background:var(--yel);color:#3a2a00;border-radius:99px;font-size:12px;font-weight:700;min-height:32px;padding:0 11px;white-space:nowrap}
 .edb{border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;padding:2px 4px;min-height:28px}
@@ -610,7 +609,7 @@ function renderMe(){
  const r=curRace();
  $('raceSel').innerHTML=sortedRaces().map(x=>`<option value="${esc(x.id)}" ${r&&x.id===r.id?'selected':''}>${rLabel(x)} ${esc(x.title)}</option>`).join('');
  if(!r){$('rpct').textContent='—';$('crit').innerHTML='';$('tip').textContent='대회 후보를 추가해 보세요.';S.rp=0;drawTrail(0);return}
- const dd=Math.round((rDate(r)-pd(today()))/864e5);$('dday').textContent=r.date?(dd>0?'D-'+dd:dd===0?'D-DAY':'D+'+(-dd)):(dd>0?'약 D-'+dd:'이번 달');$('rdate').textContent=r.date?`${r.year||rDate(r).getFullYear()}년 ${rLabel(r)}`:`${r.year}년 ${r.month}월 · 날짜 미정`;
+ const dd=Math.round((rDate(r)-pd(today()))/864e5);$('dday').textContent=r.date?(dd>0?'D-'+dd:dd===0?'D-DAY':'D+'+(-dd)):(dd>0?'D-'+dd:'이번 달');$('rdate').textContent=r.date?`${r.year||rDate(r).getFullYear()}년 ${rLabel(r)}`:`${r.year}년 ${r.month}월 · 날짜 미정`;
  const R=readiness(r);$('rpct').textContent=Math.round(R.p*100)+'%';
  $('crit').innerHTML=R.c.map(x=>`<span>${x.t}</span><span class="tr"><i style="width:${x.p*100}%"></i></span><span class="v">${esc(x.f(x.c))} / ${esc(x.f(x.g))}</span>`).join('');
  const lo=[...R.c].sort((a,b)=>a.p-b.p)[0];
