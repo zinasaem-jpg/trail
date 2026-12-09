@@ -80,7 +80,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 .pin0 .lp::after{content:"";position:absolute;left:50%;bottom:-6px;width:2px;height:6px;margin-left:-1px;background:color-mix(in srgb,var(--ink) 40%,transparent)}
 .pin0 .lp.hi{bottom:38px}.pin0 .lp.hi::after{height:30px;bottom:-30px;opacity:.5}
 .pin0 .lp.fl::before{content:"";display:inline-block;width:8px;height:10px;margin-right:4px;background:var(--yel);clip-path:polygon(0 0,100% 30%,0 60%);vertical-align:-1px}
-.pin1 .ln{bottom:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px "Pretendard Variable",Pretendard,sans-serif;background:var(--card);color:var(--mute);box-shadow:0 1px 4px #00000030}
+.pin1 .ln{bottom:10px;min-width:22px;height:22px;padding:0 7px;border-radius:99px;display:grid;place-items:center;font:800 11px "Pretendard Variable",Pretendard,sans-serif;background:var(--card);color:var(--mute);box-shadow:0 1px 4px #00000030}
 .pin1 .ln::after{content:"";position:absolute;left:50%;top:22px;width:2px;height:10px;margin-left:-1px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
 .pin1 .ln.on{background:var(--leaf);color:#fff}
 .pin2 .me{bottom:4px;width:52px;height:52px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px #00000033;padding:3px;animation:bob 1.6s ease-in-out infinite}
@@ -163,9 +163,9 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
    <div class="xpt" id="xpT"></div>
    <div class="stg" id="gear"></div>
    <div class="goal">
-    <div class="bar" style="gap:6px"><span class="mute" style="font-size:13px">다음 대회 퀘스트</span><span class="dd" id="dday"></span></div>
-    <select id="raceSel" aria-label="목표 대회"></select>
-    <div class="pct"><b id="rpct">0%</b><span>완주 준비도</span></div>
+    <div class="bar" style="gap:6px"><span class="gq">다음 대회 퀘스트</span><span class="dd" id="dday"></span></div>
+    <select id="raceSel" aria-label="목표 대회"></select><div class="rdate" id="rdate"></div>
+    <div class="pct"><svg class="pdeco" viewBox="0 0 120 60" aria-hidden="true"><path d="M0 60 L28 26 Q32 21 36 26 L52 44 L70 18 Q74 13 78 18 L120 60Z" fill="#fff" fill-opacity=".55"/><path d="M70 18 Q74 13 78 18 L75 21 L74 19 L72 21Z" fill="#fff"/><path d="M98 10v16" stroke="#e0a100" stroke-width="2" stroke-linecap="round"/><path d="M98 10l10 3-10 3z" fill="#ff8f6b"/><circle cx="14" cy="14" r="2" fill="#fff"/><circle cx="50" cy="9" r="1.5" fill="#fff"/><circle cx="112" cy="36" r="1.6" fill="#fff"/></svg><b id="rpct">0%</b><span>완주 준비도</span></div>
     <div class="crit" id="crit"></div>
     <div class="tip"><svg id="tipAv" viewBox="0 0 64 64" aria-hidden="true"></svg><span id="tip"></span></div>
    </div>
@@ -343,7 +343,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
 </style>
 <section class="wrap g"><div class="card"><div class="bar"><h2 style="margin:0">월별 기록</h2><span class="mlg"><span><i class="dt t"></i>트레일</span><span><i class="dt r"></i>러닝</span><span class="mute" id="mlU"></span></span></div><div class="mc" id="ml"></div></div></section>
 <section class="wrap g r3" style="margin-bottom:48px">
- <div class="card"><div class="bar"><h2 style="margin:0">대회 후보</h2><button class="mini" id="addRace" type="button">+ 대회</button></div><ul class="rl" id="races"></ul></div>
+ <div class="card"><div class="bar"><h2 style="margin:0">대회</h2><button class="mini" id="addRace" type="button">+ 대회</button></div><ul class="rl" id="races"></ul></div>
  <div class="card"><div class="bar"><h2 style="margin:0">갈 곳 <span class="cnt" id="plc"></span></h2><button class="mini" id="addPlace" type="button">+ 코스</button></div><ul class="pl" id="places"></ul></div>
 </section>
 
@@ -407,11 +407,15 @@ dialog::backdrop{background:#0f171499}
  <form class="f" id="f2">
   <h2 id="f2T">대회 추가</h2>
   <label class="w6">이름<input id="iTitle" required maxlength="60"></label>
-  <label class="w2 oR">연도<input id="iYear" type="number" min="2024" max="2040"></label>
-  <label class="w2 oR">월<input id="iMonth" type="number" min="1" max="12"></label>
+  <label class="w3 oR" style="grid-column:span 3">대회 날짜<input id="iDate" type="date"></label>
+  <label class="w3 oR" style="grid-column:span 3">날짜 미정이면 월만<input id="iMonth" type="number" min="1" max="12" placeholder="예: 4"></label>
+  <input id="iYear" type="hidden">
   <label class="w2">거리 (km)<input id="iKm" inputmode="decimal" placeholder="38.7"></label>
   <label class="w2">고도 (m)<input id="iElev" inputmode="numeric" placeholder="2435"></label>
   <label class="w6 oP">메모<input id="iMemo" maxlength="80"></label>
+  <label class="w2 oP">상태<select id="iStatus"><option value="todo">갈 곳</option><option value="partial">진행 중</option><option value="done">완주</option></select></label>
+  <label class="w2 oP">완주 횟수<input id="iCount" type="number" min="0" step="1"></label>
+  <label class="w2 oP">진행 거리 (km)<input id="iDone" type="number" min="0" step="0.1"></label>
   <div class="w6 oR" id="iPreset"></div>
   <div class="act"><button type="button" class="btn del" id="iDel" hidden>삭제</button><button type="button" class="btn" id="iCancel">취소</button><button type="submit" class="btn p">저장</button></div>
  </form>
@@ -419,6 +423,17 @@ dialog::backdrop{background:#0f171499}
 <div class="toast" id="toast" role="status" aria-live="polite"><svg id="tAv" viewBox="0 0 64 64"></svg><div><b id="tT"></b><span id="tS"></span></div></div>
 
 <style>
+.goal{border:1.5px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;border-radius:18px;padding:14px 14px 12px!important;margin-top:14px;background:var(--card)}
+.gq{font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}.gq::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--leaf)}
+.rdate{font-size:13px;color:var(--mute);margin-top:2px}
+.pct{position:relative;overflow:hidden;margin-top:10px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#fff3c4 0%,#ffe08a 55%,#ffd36b 100%)}
+.pct b,.pct span{position:relative;z-index:1}.pct b{color:#3a2a00!important}.pct span{color:#6b5200;font-weight:600}
+.pdeco{position:absolute;right:0;bottom:0;width:150px;height:75px;z-index:0}
+.pcnt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--forest);background:var(--mint);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pp1{border:0;background:var(--yel);color:#3a2a00;border-radius:99px;font-size:12px;font-weight:700;min-height:32px;padding:0 11px;white-space:nowrap}
+.edb{border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;padding:2px 4px;min-height:28px}
+.rl li,.pl li{grid-template-columns:minmax(0,1fr) auto}
+.ra{display:flex;gap:6px;align-items:center;grid-row:span 2}
 /* map-app polish: white page, soft grey cards, yellow pills, numbered markers */
 :root{--bg:light-dark(#ffffff,#0f1412);--card:light-dark(#ffffff,#161d1a);--soft:light-dark(#f4f6f5,#1b2420);--ink:light-dark(#191f1c,#edf2ef);--leaf:light-dark(#2aa463,#4cc38a);--mint:light-dark(#eef7f1,#16231d);--mint2:light-dark(#d5ecdd,#1e3428)}
 .card{background:var(--soft);border:0;box-shadow:none;border-radius:20px}
@@ -568,8 +583,10 @@ function streak(){
  let w=new Date(cw),c=0;if(!wks.has(ds(w)))w.setDate(w.getDate()-7);while(wks.has(ds(w))){c++;w.setDate(w.getDate()-7)}
  let best=0;[...wks].forEach(k=>{let n=0,x=pd(k);while(wks.has(ds(x))){n++;x.setDate(x.getDate()-7)}best=Math.max(best,n)});return {c,best,now:wks.has(ds(cw))};
 }
-const sortedRaces=()=>[...S.races].sort((a,b)=>a.year-b.year||a.month-b.month||a.n-b.n);
-function curRace(){const t=pd(today()),rs=sortedRaces();return rs.find(r=>r.id===S.race)||rs.find(r=>r.status!=='완주'&&new Date(r.year,r.month,0)>=t)||rs[0]}
+const rDate=r=>r.date?pd(r.date):new Date(r.year,(r.month||1)-1,1);
+const rLabel=r=>{if(r.date){const d=pd(r.date);return `${d.getMonth()+1}월 ${d.getDate()}일(${DOW[d.getDay()]})`}return `${r.month}월`};
+const sortedRaces=()=>[...S.races].sort((a,b)=>rDate(a)-rDate(b)||a.n-b.n);
+function curRace(){const t=pd(today()),rs=sortedRaces();return rs.find(r=>r.id===S.race)||rs.find(r=>r.status!=='완주'&&(r.date?pd(r.date):new Date(r.year,r.month,0))>=t)||rs[0]}
 function readiness(r,rs=S.runs){
  const R=parseFloat(r.km)||0,E=parseFloat(r.elev)||0,t=pd(today()),a=allRuns(rs);
  const in90=a.filter(x=>(t-pd(x.date))/864e5<=90&&typeOf(x)==='trail'),in28=a.filter(x=>(t-pd(x.date))/864e5<28);
@@ -591,9 +608,9 @@ function renderMe(){
  $('xpT').textContent=nx?`${fi(xp)} XP · ${fi(nx[0]-xp)} XP 더 모으면 Lv.${L+2} ${nx[1]} (${nx[2]})`:`${fi(xp)} XP · 최고 단계`;
  $('gear').style.setProperty('--p',L/6);$('gear').innerHTML=LV.map((l,i)=>`<div class="stp ${i<L?'':i===L?'cur':'off'}" title="Lv.${i+1} ${l[1]}: ${l[2]}"><svg viewBox="0 0 64 64">${face(i)}</svg>${l[3]}</div>`).join('');
  const r=curRace();
- $('raceSel').innerHTML=sortedRaces().map(x=>`<option value="${esc(x.id)}" ${r&&x.id===r.id?'selected':''}>${x.month}월 ${esc(x.title)}</option>`).join('');
+ $('raceSel').innerHTML=sortedRaces().map(x=>`<option value="${esc(x.id)}" ${r&&x.id===r.id?'selected':''}>${rLabel(x)} ${esc(x.title)}</option>`).join('');
  if(!r){$('rpct').textContent='—';$('crit').innerHTML='';$('tip').textContent='대회 후보를 추가해 보세요.';S.rp=0;drawTrail(0);return}
- const dd=Math.ceil((new Date(r.year,r.month-1,1)-pd(today()))/864e5);$('dday').textContent=dd>0?'D-'+dd:'이번 달';
+ const dd=Math.round((rDate(r)-pd(today()))/864e5);$('dday').textContent=r.date?(dd>0?'D-'+dd:dd===0?'D-DAY':'D+'+(-dd)):(dd>0?'약 D-'+dd:'이번 달');$('rdate').textContent=r.date?`${r.year||rDate(r).getFullYear()}년 ${rLabel(r)}`:`${r.year}년 ${r.month}월 · 날짜 미정`;
  const R=readiness(r);$('rpct').textContent=Math.round(R.p*100)+'%';
  $('crit').innerHTML=R.c.map(x=>`<span>${x.t}</span><span class="tr"><i style="width:${x.p*100}%"></i></span><span class="v">${esc(x.f(x.c))} / ${esc(x.f(x.g))}</span>`).join('');
  const lo=[...R.c].sort((a,b)=>a.p-b.p)[0];
@@ -607,7 +624,7 @@ function renderMonth(){
  const dl=(x,y,f)=>{const d=x-y;return `<i class="${d>0?'up':''}">${d>=0?'▲ ':'▼ '}${f(Math.abs(d))} 지난달 대비</i>`};
  $('big4').innerHTML=[['거리',f1(t.km),'km',dl(t.km,p.km,v=>f1(v)+'km')],['고도',fi(t.elev),'m',dl(t.elev,p.elev,v=>fi(v)+'m')],['시간',(t.sec/3600).toFixed(1),'h',dl(t.sec,p.sec,hm)],['횟수',t.n,'회',dl(t.n,p.n,v=>v+'회')]].map(([l,v,u,d])=>`<div><span>${l}</span><b>${v}<small>${u}</small></b>${d}</div>`).join('');
  const sn=starN(k);$('mstars').innerHTML=`<b>${sn}</b> / 5 달성`;
- const s=streak();$('fire').innerHTML=`<svg viewBox="0 0 16 18"><path d="M8 1C9 5 13 6 13 11A5 5 0 0 1 3 11C3 8 5 7 5 4C6 6 7 6 8 1Z" fill="${s.c?'#ff7a45':'#b9cbc1'}"/></svg>`+(s.c?`<b>${s.c}주</b> 연속`:'이번 주에 불씨 켜기')+`<span class="mute"> · 최고 ${s.best}주</span>`;
+ const s=streak();$('fire').innerHTML=`<svg viewBox="0 0 16 18"><path d="M8 1C9 5 13 6 13 11A5 5 0 0 1 3 11C3 8 5 7 5 4C6 6 7 6 8 1Z" fill="${s.c?'#ff7a45':'#b9cbc1'}"/></svg>`+(s.c?`매주 달리기 <b>${s.c}주</b> 연속`:'이번 주 첫 달리기를 기다려요')+`<span class="mute"> · 최장 ${s.best}주 연속</span>`;
  $('quests').innerHTML=quests(k).map(q=>{const p=Math.min(1,q.c/q.g),C=2*Math.PI*23;return `<div class="q ${q.ok?'ok':''}" title="${q.t}: ${esc(q.f(q.c))} / ${esc(q.f(q.g))}"><div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="${q.ok?'var(--leaf)':'none'}" stroke="var(--mint)" stroke-width="4"/>${q.ok?'':`<circle cx="27" cy="27" r="23" fill="none" stroke="var(--leaf)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 27 27)"/>`}</svg><span class="ic"><svg viewBox="0 0 24 24">${q.ok?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':ICON[q.i]}</svg></span></div><b>${q.s}</b>${esc(q.f(q.c))}</div>`}).join('');
  $('next').disabled=k>=mkey(today());$('next').style.opacity=$('next').disabled?.4:1;
 }
@@ -757,7 +774,7 @@ function draw3D(p){
  T3.p=p;
  const P=T3.PTS,L=P.length-1,at=f=>P[Math.round(f*L)];
  const pins=[{w:at(0),h:`<span class="lp">출발</span>`,c:'pin0'},{w:P[T3.top],h:`<span class="lp hi">▲ 정상</span>`,c:'pin0'},{w:at(1),h:`<span class="lp fl">완주</span>`,c:'pin0'}];
- [.25,.5,.75].forEach((f,i)=>pins.push({w:at(f),h:`<span class="ln ${p>=f?'on':''}">${i+1}</span>`,c:'pin1'}));
+ [.25,.5,.75].forEach((f,i)=>pins.push({w:at(f),h:`<span class="ln ${p>=f?'on':''}" title="준비도 ${f*100}% 지점">${f*100}%</span>`,c:'pin1'}));
  pins.push({w:at(Math.max(.01,p)),h:`<span class="me">${true?`<svg viewBox="0 0 64 64">${face(S.L||0)}</svg>`:''}</span>`,c:'pin2'});
  T3.pins=pins;$('tl3').innerHTML=pins.map(q=>`<div class="pp ${q.c}">${q.h}</div>`).join('');
  render3();return true;
@@ -778,10 +795,10 @@ function renderYear(){
   return `<button class="mo2 ${k===S.month?'cur':''} ${i===mi?'mx':''}" data-k="${k}" aria-label="${mlab(k)} ${esc(fmtM(m,v))}"><span class="v">${v?esc(short(m,v)):''}</span><span class="st" style="height:${Math.max(3,h)}px">${v?`<i class="t" style="height:${t.tr/v*100}%"></i><i class="r" style="height:${t.rd/v*100}%"></i>`:''}</span><span class="l"><small>${i===0||+mo===1?`'${y.slice(2)}`:''}</small>${+mo}월</span></button>`}).join('');
  const cur=$('ml').querySelector('.cur');if(cur)$('ml').scrollLeft=cur.offsetLeft-$('ml').clientWidth+cur.offsetWidth*2;
 }
-function renderRaces(){if(!S.races.length){$('races').innerHTML=`<li class="empty2" style="display:block">목표 대회를 담아 보세요. ${S.can?'<button class="mini" id="presetAll" type="button">추천 대회 10개 한 번에 담기</button>':''}</li>`;return}$('races').innerHTML=sortedRaces().map(r=>`<li><b data-er="${esc(r.id)}">${r.month}월 · ${esc(r.title)}</b><button class="st3" data-race="${esc(r.id)}" data-s="${esc(r.status)}" ${!S.can?'disabled':''}>${esc(r.status)}</button><small>${esc(r.km)}km · ${esc(r.elev)}m+</small></li>`).join('')}
+function renderRaces(){if(!S.races.length){$('races').innerHTML=`<li class="empty2" style="display:block">목표 대회를 담아 보세요. ${S.can?'<button class="mini" id="presetAll" type="button">추천 대회 10개 한 번에 담기</button>':''}</li>`;return}$('races').innerHTML=sortedRaces().map(r=>`<li><b data-er="${esc(r.id)}">${esc(rLabel(r))} · ${esc(r.title)}</b><span class="ra">${S.can?`<button class="edb" data-er="${esc(r.id)}">수정</button>`:''}<button class="st3" data-race="${esc(r.id)}" data-s="${esc(r.status)}" ${!S.can?'disabled':''}>${esc(r.status)}</button></span><small>${esc(r.km)}km · ${esc(r.elev)}m+${r.date?'':' · 날짜 미정'}</small></li>`).join('')}
 const PST={todo:'갈 곳',partial:'진행 중',done:'완주'};
-function renderPlaces(){if(!S.places.length){$('plc').textContent='';$('places').innerHTML='<li class="empty2" style="display:block">가 보고 싶은 코스를 적어 두면 완주할 때마다 도장을 찍을 수 있어요.</li>';return}const o={partial:0,todo:1,done:2},ps=[...S.places].sort((a,b)=>o[a.status]-o[b.status]||a.n-b.n);$('plc').textContent=`완주 ${ps.filter(p=>p.status==='done').length} / ${ps.length}`;
- $('places').innerHTML=ps.map(p=>`<li><b data-ep="${esc(p.id)}">${esc(p.title)}</b><button class="st3" data-place="${esc(p.id)}" data-s="${esc(p.status)}" ${!S.can?'disabled':''}>${PST[p.status]||'갈 곳'}</button><small>${[p.km?p.km+'km':'',p.elev?fi(p.elev)+'m+':'',p.memo].filter(Boolean).map(esc).join(' · ')}</small></li>`).join('')}
+function renderPlaces(){if(!S.places.length){$('plc').textContent='';$('places').innerHTML='<li class="empty2" style="display:block">가 보고 싶은 코스를 적어 두면 완주할 때마다 도장을 찍을 수 있어요.</li>';return}const o={partial:0,todo:1,done:2},ps=[...S.places].sort((a,b)=>o[a.status]-o[b.status]||a.n-b.n);$('plc').textContent=`완주 ${ps.filter(p=>p.status==='done'||(p.count||0)>0).length} / ${ps.length}`;
+ $('places').innerHTML=ps.map(p=>`<li><b data-ep="${esc(p.id)}">${esc(p.title)}</b><span class="ra">${(p.count||0)>0?`<span class="pcnt">완주 ${p.count}회</span>`:`<span class="st3" data-s="${esc(p.status)}" style="display:inline-flex;align-items:center">${PST[p.status]||'갈 곳'}</span>`}${S.can?`<button class="edb" data-ep="${esc(p.id)}">수정</button><button class="pp1" data-plus="${esc(p.id)}">완주 +1</button>`:''}</span><small>${[p.km?p.km+'km':'',p.elev?fi(p.elev)+'m+':'',p.memo].filter(Boolean).map(esc).join(' · ')}</small></li>`).join('')}
 
 function renderSums(){renderYear()}
 document.querySelectorAll('.fseg button').forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;document.querySelectorAll('.fseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===S.filter));render()});
@@ -799,7 +816,7 @@ $('raceSel').onchange=e=>{S.race=e.target.value;try{localStorage.setItem('tl-rac
 document.addEventListener('click',e=>{
  const ed=e.target.closest('.ed');if(ed)openForm(S.runs.find(r=>r.id===ed.dataset.id));
  const rc=e.target.closest('[data-race]');if(rc&&S.can){const r=S.races.find(x=>x.id===rc.dataset.race);save('races',{...r,status:{'후보':'신청','신청':'완주','완주':'후보'}[r.status]||'후보'})}
- const pl=e.target.closest('[data-place]');if(pl&&S.can){const p=S.places.find(x=>x.id===pl.dataset.place);save('places',{...p,status:{todo:'partial',partial:'done',done:'todo'}[p.status]||'todo'})}
+ const pl=e.target.closest('[data-plus]');if(pl&&S.can){const p=S.places.find(x=>x.id===pl.dataset.plus);const c=(p.count||0)+1;save('places',{...p,count:c,status:'done'});toast('완주 도장 쾅!',p.title+' '+c+'번째 완주')}
 });
 $('addBtn').onclick=()=>openForm();
 
@@ -846,16 +863,16 @@ function openItem(col,it){
  iCol=col;iEdit=it||null;iArm=false;$('iDel').hidden=!it;$('iDel').textContent='삭제';
  $('f2T').textContent=(it?'':'')+(col==='races'?(it?'대회 수정':'대회 추가'):(it?'코스 수정':'갈 곳 추가'));
  document.querySelectorAll('#f2 .oR').forEach(e=>e.hidden=col!=='races');document.querySelectorAll('#f2 .oP').forEach(e=>e.hidden=col==='races');
- $('iTitle').value=it?.title||'';$('iYear').value=it?.year||new Date().getFullYear()+1;$('iMonth').value=it?.month||'';$('iKm').value=it?.km??'';$('iElev').value=it?.elev??'';$('iMemo').value=it?.memo||'';
+ $('iTitle').value=it?.title||'';$('iYear').value=it?.year||'';$('iDate').value=it?.date||'';$('iMonth').value=it?.date?'':(it?.month||'');$('iStatus').value=it?.status||'todo';$('iCount').value=it?.count||0;$('iDone').value=it?.doneKm||'';$('iKm').value=it?.km??'';$('iElev').value=it?.elev??'';$('iMemo').value=it?.memo||'';
  $('iPreset').innerHTML=col==='races'&&!it?`<div class="mute" style="font-size:12px;margin-bottom:6px">추천 대회에서 고르기</div><div class="pre">${PRESET.map((r,i)=>`<button type="button" data-pi="${i}">${r.month}월 ${esc(r.title)}</button>`).join('')}</div>`:'';
  $('dlg2').showModal();
 }
-$('iPreset').onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;const r=PRESET[+b.dataset.pi];$('iTitle').value=r.title;$('iYear').value=r.year;$('iMonth').value=r.month;$('iKm').value=r.km;$('iElev').value=r.elev};
+$('iPreset').onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;const r=PRESET[+b.dataset.pi];$('iTitle').value=r.title;$('iYear').value=r.year;$('iMonth').value=r.month;$('iDate').value='';$('iKm').value=r.km;$('iElev').value=r.elev};
 $('iCancel').onclick=()=>$('dlg2').close();
 $('iDel').onclick=async()=>{if(!iArm){iArm=true;$('iDel').textContent='한 번 더 누르면 삭제';return}try{await del(iCol,iEdit.id);$('dlg2').close()}catch(e){$('iDel').textContent='삭제 실패'}};
 $('f2').onsubmit=async e=>{e.preventDefault();const id=iEdit?.id||(iCol==='races'?'c':'p')+Date.now().toString(36),list=S[iCol];
  const base={id,n:iEdit?.n||Math.max(0,...list.map(x=>x.n||0))+1,title:$('iTitle').value.trim(),km:$('iKm').value.trim(),elev:$('iElev').value.trim()};
- const o=iCol==='races'?{...base,year:+$('iYear').value||new Date().getFullYear()+1,month:Math.min(12,Math.max(1,+$('iMonth').value||1)),status:iEdit?.status||'후보'}:{...base,km:+base.km||null,elev:+base.elev||null,memo:$('iMemo').value.trim(),status:iEdit?.status||'todo',doneKm:iEdit?.doneKm||0};
+ const dv=$('iDate').value,ny=new Date().getFullYear();let o;if(iCol==='races'){const m=dv?+dv.slice(5,7):Math.min(12,Math.max(1,+$('iMonth').value||1)),y=dv?+dv.slice(0,4):(+$('iYear').value||(m>=new Date().getMonth()+1?ny:ny+1));o={...base,date:dv||'',year:y,month:m,status:iEdit?.status||'후보'}}else{const c=Math.max(0,Math.round(+$('iCount').value||0));o={...base,km:+base.km||null,elev:+base.elev||null,memo:$('iMemo').value.trim(),count:c,status:c>0?'done':$('iStatus').value,doneKm:+$('iDone').value||0}}
  try{await save(iCol,o);$('dlg2').close()}catch(err){toast('저장하지 못했어요','잠시 후 다시 해 주세요')}};
 $('addRace').onclick=()=>openItem('races');$('addPlace').onclick=()=>openItem('places');
 document.addEventListener('click',async e=>{
