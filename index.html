@@ -168,6 +168,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent;s
     <div class="rdy"><div class="ring2"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rt"/><circle cx="50" cy="50" r="42" class="rp" id="rring" stroke-dasharray="0 264"/></svg><div class="rv"><b id="rpct">0%</b><span>완주 준비도</span></div></div><div class="crit" id="crit"></div></div>
     <div class="tip"><svg id="tipAv" viewBox="0 0 64 64" aria-hidden="true"></svg><span id="tip"></span></div>
    </div>
+   <button type="button" class="nx2" id="nx2" hidden></button>
   </div>
  </div>
 </section>
@@ -463,6 +464,14 @@ body.pre .ring2 .rp{stroke-dasharray:0 264!important}
 .btn.err{animation:shake .4s ease}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 
+.nx2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;margin-top:10px;padding:11px 14px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:16px;background:var(--card);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.nx2:hover{background:var(--mint)}
+.nx2 .nl{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--mute)}
+.nx2 .nt{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx2 .nd{grid-row:2/4;grid-column:2;font:700 14px 'Pretendard Variable',Pretendard,sans-serif;background:var(--mint);border-radius:99px;padding:3px 10px;align-self:center}
+.nx2 .nm{font-size:12px;color:var(--mute)}
+.nx2 .np{grid-column:1;height:4px;border-radius:2px;background:var(--mint);overflow:hidden;margin-top:4px}.nx2 .np i{display:block;height:100%;background:var(--leaf);border-radius:2px}
+.nx2 .nv{grid-column:2;font-size:11px;color:var(--mute);margin-top:4px}
 .rdy{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
 .ring2{position:relative;width:96px;height:96px}
 .ring2 svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -592,26 +601,33 @@ const LV=[[0,'산책러','운동화 끈을 묶어요','산책'],[1000,'동네 �
 const xpOf=rs=>allRuns(rs).reduce((s,r)=>s+(+r.km||0)*10+(+r.elev||0)/10+20,0);
 function level(xp){let i=0;while(i+1<LV.length&&xp>=LV[i+1][0])i++;return i}
 function face(L){
- const sk='#ffe2d1',hr='#4a3530',ink='#33261f',tee=L>=2?'#5cc48e':'#9edcbb',cap=L>=6?'#ffc23d':'#ff8f6b',capd=L>=6?'#e8a600':'#f0704a';
+ const sk='#ffe3d3',hr='#4b3b35',ink='#2f2520',tee=L>=2?'#4fbf86':'#8fd6b1',teed=L>=2?'#3fa872':'#79c49e',cap=L>=6?'#ffc23d':'#ff8f6b',capd=L>=6?'#e8a600':'#ee6c47',shoe='#ff7a59';
  let s=`<circle cx="32" cy="32" r="31" fill="${L>=6?'#fff3cf':'#eef8f2'}"/>`;
- s+=`<ellipse cx="32" cy="59" rx="12" ry="2" fill="#000" opacity=".08"/>`;
- if(L>=3)s+=`<rect x="36.5" y="40" width="9" height="11" rx="4" fill="#3f9a6e"/>`;
- s+=`<path d="M27 49Q24 53 21.5 54.5" stroke="${sk}" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M36 50Q39 53.5 37.5 57" stroke="${sk}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
- s+=`<ellipse cx="20.5" cy="55" rx="3.6" ry="2.4" fill="#ff7a59"/><ellipse cx="37.8" cy="57.6" rx="3.6" ry="2.4" fill="#ff7a59"/>`;
- s+=`<rect x="24" y="38.5" width="16" height="13" rx="6.5" fill="${tee}"/>`;
- if(L>=4)s+=`<rect x="27.5" y="43" width="9" height="6.4" rx="1.4" fill="#fff"/><text x="32" y="48" font-size="4.6" font-weight="800" text-anchor="middle" fill="#ff7a59" font-family="Pretendard Variable,sans-serif">27</text>`;
- if(L>=6)s+=`<circle cx="32" cy="46" r="2.4" fill="#ffc23d" stroke="#e8a600" stroke-width=".8"/>`;
- s+=`<circle cx="22.5" cy="42" r="2.8" fill="${sk}"/><circle cx="42" cy="45.5" r="2.8" fill="${sk}"/>`;
- s+=`<ellipse cx="32" cy="25" rx="16" ry="14.5" fill="${sk}"/>`;
- s+=`<path d="M16.2 25.5Q15 10.5 32 10.5Q49 10.5 47.8 25.5Q46 18 40 16.5Q36 20.5 27 19.5Q20 20 16.2 25.5Z" fill="${hr}"/>`;
- if(L<2)s+=`<path d="M32 10.8Q31 6.5 34.5 5.5Q33 8 34.6 10.8" fill="none" stroke="${hr}" stroke-width="1.8" stroke-linecap="round"/>`;
- if(L===1)s+=`<path d="M16.4 20.4Q32 15 47.6 20.4L47.2 23.6Q32 18.6 16.8 23.6Z" fill="#ff8f6b"/>`;
- if(L>=2)s+=`<path d="M16.8 21Q17 9 32 9Q47 9 47.2 21Q32 17.6 16.8 21Z" fill="${cap}"/><path d="M15.6 21.4Q32 16.8 48.4 21.4Q47.6 24.4 44 23.8Q32 20.8 20 23.8Q16.4 24.4 15.6 21.4Z" fill="${capd}"/><circle cx="32" cy="9.4" r="1.4" fill="${capd}"/>`;
- if(L>=5)s+=`<rect x="20.5" y="13.2" width="9" height="4.4" rx="2.2" fill="#2b2b33"/><rect x="34.5" y="13.2" width="9" height="4.4" rx="2.2" fill="#2b2b33"/><path d="M29.5 15.4h5" stroke="#2b2b33" stroke-width="1.2"/>`;
- s+=`<circle cx="24.6" cy="28" r="1.9" fill="${ink}"/><circle cx="39.4" cy="28" r="1.9" fill="${ink}"/><circle cx="25.2" cy="27.3" r=".6" fill="#fff"/><circle cx="40" cy="27.3" r=".6" fill="#fff"/>`;
- s+=`<ellipse cx="21" cy="32" rx="3" ry="1.8" fill="#ffa5a0" opacity=".7"/><ellipse cx="43" cy="32" rx="3" ry="1.8" fill="#ffa5a0" opacity=".7"/>`;
- s+=`<path d="M30 31.2Q32 33.4 34 31.2" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
- if(L>=6)s+=`<path d="M53 10l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="#ffc23d"/><path d="M10 16l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#ffc23d"/>`;
+ s+=`<path d="M6.6 50Q32 53 60 44.6A31 31 0 0 1 6.6 50Z" fill="#d3ecdd"/>`;
+ s+=`<path d="M7 36h5M5 41h6" stroke="#2aa463" stroke-opacity=".28" stroke-width="1.8" stroke-linecap="round"/>`;
+ s+=`<circle cx="15" cy="49" r="2.2" fill="#fff"/><circle cx="11.6" cy="46.4" r="1.5" fill="#fff" opacity=".8"/>`;
+ s+=`<g transform="rotate(-4 32 40)">`;
+ s+=`<g transform="rotate(28 24 50)"><rect x="21.6" y="46" width="5.2" height="8" rx="2.6" fill="${sk}"/><rect x="21" y="51.6" width="6.4" height="3.8" rx="1.9" fill="${shoe}"/></g>`;
+ s+=`<g transform="rotate(-24 38 50)"><rect x="35.6" y="46" width="5.2" height="8" rx="2.6" fill="${sk}"/><rect x="35" y="51.6" width="6.4" height="3.8" rx="1.9" fill="${shoe}"/></g>`;
+ if(L>=3)s+=`<rect x="20" y="38.6" width="7" height="9" rx="3.4" fill="#3d8f68"/>`;
+ s+=`<circle cx="23.6" cy="44.6" r="2.7" fill="${sk}"/>`;
+ s+=`<ellipse cx="32.5" cy="45.5" rx="8.6" ry="7.4" fill="${tee}"/><path d="M25 47.5Q32.5 52 40 47.5" stroke="${teed}" stroke-width="1" fill="none" opacity=".6"/>`;
+ if(L>=4)s+=`<rect x="28.6" y="42.6" width="8" height="5.6" rx="1.3" fill="#fff"/><text x="32.6" y="47" font-size="4.2" font-weight="800" text-anchor="middle" fill="#ff7a59" font-family="Pretendard Variable,sans-serif">27</text>`;
+ if(L>=6)s+=`<circle cx="32.6" cy="45.2" r="2.2" fill="#ffc23d" stroke="#e8a600" stroke-width=".8"/>`;
+ s+=`<circle cx="42.4" cy="42.6" r="2.7" fill="${sk}"/>`;
+ s+=`<ellipse cx="33" cy="25.5" rx="17" ry="15.6" fill="${sk}"/>`;
+ s+=`<path d="M16.2 27Q15 9.4 33 9.2Q51 9.4 49.8 27Q48.6 22 45 20.8Q39.4 23 33 22.4Q26 23 21 20.8Q17.4 22.4 16.2 27Z" fill="${hr}"/>`;
+ s+=`<path d="M23 13.4Q28 11 33.6 11.2" stroke="#6f5a51" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
+ if(L<1)s+=`<path d="M33 9.4Q32.4 5 36 4.6" stroke="${hr}" stroke-width="1.7" stroke-linecap="round" fill="none"/>`;
+ if(L===1)s+=`<path d="M16.4 20.6Q33 14.6 49.6 20.6L49.2 24Q33 18.4 16.8 24Z" fill="#ff8f6b"/><path d="M16.8 21.2L11.6 18.8L12.6 23.8Z" fill="#ee6c47"/>`;
+ if(L>=2)s+=`<path d="M16.6 21.4Q16.4 8 33 8Q49.6 8 49.4 21.4Q33 17.6 16.6 21.4Z" fill="${cap}"/><path d="M41 19.6Q51.6 17.6 58.4 20.8Q56.8 24 50.8 23.6Q44.6 23 41 22.4Z" fill="${capd}"/><circle cx="33" cy="8.4" r="1.4" fill="${capd}"/>`;
+ if(L>=5)s+=`<rect x="24.6" y="12.2" width="8.6" height="4.4" rx="2.2" fill="#2b2b33"/><rect x="36.4" y="12.2" width="8.6" height="4.4" rx="2.2" fill="#2b2b33"/><path d="M33.2 14.4h3.2" stroke="#2b2b33" stroke-width="1.2"/>`;
+ s+=`<ellipse cx="28.4" cy="30.6" rx="1.8" ry="2.2" fill="${ink}"/><ellipse cx="40.4" cy="30.6" rx="1.8" ry="2.2" fill="${ink}"/><circle cx="29" cy="29.9" r=".65" fill="#fff"/><circle cx="41" cy="29.9" r=".65" fill="#fff"/>`;
+ s+=`<ellipse cx="24.6" cy="34.4" rx="2.8" ry="1.7" fill="#ffaaa0" opacity=".7"/><ellipse cx="44.2" cy="34.4" rx="2.8" ry="1.7" fill="#ffaaa0" opacity=".7"/>`;
+ s+=`<path d="M32.6 33.8Q34.4 35.6 36.2 33.8" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+ if(L>=3)s+=`<path d="M49.4 27.4Q48 30 49.4 31.6Q50.8 30 49.4 27.4Z" fill="#7fd0ff"/>`;
+ s+=`</g>`;
+ if(L>=6)s+=`<path d="M54 7l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="#ffc23d"/><path d="M10 14l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#ffc23d"/>`;
  return s;
 }
 function bong(L){
@@ -693,6 +709,8 @@ function renderMe(){
  $('raceSel').innerHTML=sortedRaces().map(x=>`<option value="${esc(x.id)}" ${r&&x.id===r.id?'selected':''}>${esc(x.title)}</option>`).join('');
  if(!r){$('rpct').textContent='—';$('crit').innerHTML='';$('tip').textContent='대회를 추가해 보세요.';S.rp=0;drawTrail(0);return}
  const dd=Math.round((rDate(r)-pd(today()))/864e5);$('dday').textContent=r.date?(dd>0?'D-'+dd:dd===0?'D-DAY':'D+'+(-dd)):(dd>0?'D-'+dd:'이번 달');$('rdate').textContent=r.date?`${r.year||rDate(r).getFullYear()}년 ${rLabel(r)}`:`${r.year}년 ${r.month}월 · 날짜 미정`;{const cm=cutMin(r.cutoff),rk=parseFloat(r.km)||0;if(cm){$('rdate').textContent+=` · 컷오프 ${cutLabel(cm)}`+(rk?` (평균 ${pace(rk,cm*60)} 필요)`:'')}}
+ const rs2=sortedRaces().filter(x=>x.id!==r.id&&x.status!=='완주'&&(x.date?pd(x.date):new Date(x.year,x.month,0))>=pd(today())&&rDate(x)>=rDate(r)),n2=rs2[0];
+ if(n2){const d2=Math.round((rDate(n2)-pd(today()))/864e5),p2=Math.round(readiness(n2).p*100);$('nx2').hidden=false;$('nx2').dataset.id=n2.id;$('nx2').innerHTML=`<span class="nl">그다음 대회</span><span class="nt">${esc(n2.title)}</span><span class="nm">${esc(rLabel(n2))}${cutMin(n2.cutoff)?' · 컷오프 '+cutLabel(cutMin(n2.cutoff)):''}</span><span class="nd">D-${Math.max(0,d2)}</span><span class="np"><i style="width:${p2}%"></i></span><span class="nv">준비도 ${p2}%</span>`}else $('nx2').hidden=true;
  const R=readiness(r);countUp($('rpct'),Math.round(R.p*100),'%');$('rring').setAttribute('stroke-dasharray',`${(R.p*263.9).toFixed(1)} 264`);
  $('crit').innerHTML=R.c.map(x=>`<span>${x.t}</span><span class="v">${esc(x.f(x.c))} / ${esc(x.f(x.g))}</span><span class="tr"><i style="width:${x.p*100}%"></i></span>`).join('');
  const lo=[...R.c].sort((a,b)=>a.p-b.p)[0];
@@ -912,6 +930,7 @@ document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>{S.met
 $('cal').onclick=e=>{const b=e.target.closest('.day.has');if(!b)return;S.sel=b.dataset.d;renderDet();const r=S.runs.filter(x=>x.date===b.dataset.d).sort((a,c)=>(a.kind==='moment')-(c.kind==='moment')||(a.start||'').localeCompare(c.start||''))[0];if(r&&S.can)openForm(r)};
 $('det').onclick=e=>{const m=e.target.closest('.mi');if(m){const r=S.runs.find(x=>x.id===m.dataset.rid);if(r){S.sel=r.date;openForm(r)}}};
 
+$('nx2').onclick=()=>{const id=$('nx2').dataset.id;if(!id)return;S.race=id;try{localStorage.setItem('tl-race',id)}catch(x){}renderMe()};
 $('raceSel').onchange=e=>{S.race=e.target.value;try{localStorage.setItem('tl-race',S.race)}catch(x){}renderMe()};
 document.addEventListener('click',e=>{
   const rc=e.target.closest('[data-race]');if(rc&&S.can){const r=S.races.find(x=>x.id===rc.dataset.race);save('races',{...r,status:{'후보':'신청','신청':'완주','완주':'후보'}[r.status]||'후보'})}
